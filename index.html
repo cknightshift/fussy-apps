@@ -25,8 +25,9 @@
 <meta name="twitter:image" content="https://fussycat.app/fussycat-comic-social.webp">
 <link rel="icon" type="image/png" href="fussycat-icon.png">
 <link rel="apple-touch-icon" href="fussycat-icon.png">
-<!-- Warm the connection to the converter before the visitor taps the button -->
+<!-- Warm the connection to the apps before the visitor taps a button -->
 <link rel="preconnect" href="https://convert.fussycat.app">
+<link rel="preconnect" href="https://tally.fussycat.app">
 <style>
   :root {
     --bg: #081410;
@@ -93,6 +94,8 @@
     text-align: center;
     box-shadow: 0 14px 40px rgba(0,0,0,.45);
   }
+  /* Second card below the first: same look, breathing room between */
+  .app-card + .app-card { margin-top: 34px; }
   .app-card h2 {
     font-size: clamp(19px, 3vw, 24px);
     font-weight: 600;
@@ -102,7 +105,21 @@
     color: var(--ink);
     margin-bottom: 12px;
   }
+  /* The dot between FX and CONVERT — teal, riding mid-cap-height */
   .app-card h2 .tick { color: var(--teal); }
+  /* The square between DIGI and TALLY: three times the dot's advance,
+     same teal, aligned like the dot. An inline-block painted square so
+     its geometry never depends on the font's own glyphs */
+  .app-card h2 .sq {
+    display: inline-block;
+    width: .36em;
+    height: .36em;
+    background-color: var(--teal);
+    vertical-align: baseline;
+    position: relative;
+    top: -.28em; /* optically centred on the cap height, like the dot */
+    margin: 0 .07em; /* mirrors the dot's side spacing at 3× scale */
+  }
   /* Streamlined, legible description font */
   .app-card p {
     font-family: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -205,12 +222,18 @@
        decoding="async" fetchpriority="high"
        alt="Fussy Cat meticulously crafting FX Convert — the fussiest app by the fussiest cat. A working conversion: AUD 9 converts to NZD 11.01. Be a cool, clever kitty too — use FX Convert!">
 
-  <!-- Featured app card -->
+  <!-- Featured app cards -->
   <main>
     <section class="app-card">
       <h2>FX<span class="tick">·</span>CONVERT</h2>
       <p>A fussy and fuss-free currency converter. Four ready-made NZD pairs, plus one custom tile that lets you pick from 22 currencies… lucky!</p>
       <a class="launch-btn" href="https://convert.fussycat.app/">Open FX Convert</a>
+    </section>
+
+    <section class="app-card">
+      <h2 aria-label="DIGI TALLY">DIGI<span class="sq" aria-hidden="true"></span>TALLY</h2>
+      <p>An unofficial digital tally sheet for the Harmonies board game and its Crescendo expansion, both by Libellud. Tap in your numbers and the maths catculates automatically, courtesy of a very fussy cat. Game night is for having fun — but the scorecard works hard. Every point is tallied with fussy precision, right down to the unlinked mountain scoring its rightful zero… purrfect!</p>
+      <a class="launch-btn" href="https://tally.fussycat.app/">Harmonies</a>
     </section>
   </main>
 
@@ -219,7 +242,7 @@
        decoding="async"
        alt="Fussy Cat — teal risograph portrait in magenta aviator sunglasses with magenta code rain">
   fussycat.app · crafted by <a href="https://github.com/cknightshift" target="_blank" rel="noopener noreferrer nofollow">cknightshift</a>
-  <span class="ver">v10.55</span></footer>
+  <span class="ver">v10.57</span></footer>
 
 </div>
 
