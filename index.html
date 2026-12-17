@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fussycat.app ⇄ Fussy Apps</title>
-<meta name="description" content="Carefully crafted apps by a fussy cat. FX Convert — a fuss-free currency converter. DIGI TALLY — an unofficial digital tally sheet for the Harmonies board game.">
-<meta name="theme-color" content="#081410">
+<meta name="description" content="Carefully crafted apps by a fussy cat. FX Convert — a fuss-free currency converter. DIGI TALLY — an unofficial digital tally sheet for the Harmonies board game. SVG Tempering — precise, private, on-device rasterisation of SVG files.">
+<meta name="theme-color" content="#0b0f12">
 <meta name="color-scheme" content="dark">
 <!-- CSP: this page runs no scripts, forms, or frames — the policy locks it to exactly the assets it uses -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://fussycat.app/">
 <meta property="og:title" content="fussycat.app ⇄ Fussy Apps">
-<meta property="og:description" content="Carefully crafted apps by a fussy cat. Featuring FX Convert and a digital tally sheet for Harmonies.">
+<meta property="og:description" content="Carefully crafted apps by a fussy cat. Featuring FX Convert, a digital tally sheet for Harmonies, and SVG Tempering.">
 <!-- Dedicated social-share card: the one hosted asset besides the
      on-page comic — fetched by link-scrapers building previews,
      never by the page itself -->
@@ -28,12 +28,12 @@
 <!-- Warm the connection to the apps before the visitor taps a button -->
 <link rel="preconnect" href="https://convert.fussycat.app">
 <link rel="preconnect" href="https://tally.fussycat.app">
+<link rel="preconnect" href="https://temper.fussycat.app">
 <style>
   :root {
-    --bg: #081410;
-    --bg-deep: #060f0c;
-    --card: #0c201a;
-    --card-edge: #1c3a32;
+    --bg: #0b0f12;      /* page base — near-black with a cool blue-green cast */
+    --panel: #121a1f;   /* card panels */
+    --edge: #1e2d34;    /* borders/edges */
     --teal: #3ee6c8;
     --plum: #b04e90;
     --rose-light: #c9659f;
@@ -49,9 +49,7 @@
   body {
     font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
-    background:
-      radial-gradient(1200px 600px at 20% 0%, rgba(62,230,200,.10), transparent 60%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 55%, var(--bg) 100%);
+    background: radial-gradient(1200px 500px at 50% -80px, #12303a 0%, var(--bg) 60%) var(--bg);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -81,20 +79,20 @@
   .comic {
     width: min(620px, 94vw);
     border-radius: 14px;
-    border: 1px solid var(--card-edge);
+    border: 1px solid var(--edge);
     box-shadow: 0 18px 50px rgba(0,0,0,.55);
     margin-bottom: 34px;
   }
   .app-card {
     width: min(620px, 94vw);
-    background: var(--card);
-    border: 1px solid var(--card-edge);
+    background: var(--panel);
+    border: 1px solid var(--edge);
     border-radius: 18px;
     padding: 30px 28px;
     text-align: center;
     box-shadow: 0 14px 40px rgba(0,0,0,.45);
   }
-  /* Second card below the first: same look, breathing room between */
+  /* Cards below the first: same look, breathing room between */
   .app-card + .app-card { margin-top: 34px; }
   .app-card h2 {
     font-size: clamp(19px, 3vw, 24px);
@@ -119,6 +117,22 @@
     position: relative;
     top: -.28em; /* optically centred on the cap height, like the dot */
     margin: 0 .07em; /* mirrors the dot's side spacing at 3× scale */
+  }
+  /* The triangle between TEMPER and ING: a sideways wedge cut from the
+     same teal, pointing back at TEMPER — the tempered stroke returning
+     to its anvil. Two touches shy of the square (.30em vs .36em); its
+     lift is rescaled so the smaller glyph rides the same optical band
+     as the square, never a hair higher or lower */
+  .app-card h2 .tri {
+    display: inline-block;
+    width: .30em;
+    height: .30em;
+    background-color: var(--teal);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    vertical-align: baseline;
+    position: relative;
+    top: -.25em; /* optical centre of the smaller wedge matches the square's */
+    margin: 0 .07em; /* same side spacing as the square — shared rhythm */
   }
   /* Streamlined, legible description font */
   .app-card p {
@@ -239,6 +253,12 @@
       <p>An unofficial digital tally sheet for the Harmonies board game and its Crescendo expansion, both by Libellud. Tap in your numbers and the points <em>cat</em>culate automatically, courtesy of a very fussy cat. Game night is for having fun — but the scorecard works hard. Every point is tallied with fussy precision, right down to the unlinked mountain scoring its rightful zero… purrfect!</p>
       <a class="launch-btn" href="https://tally.fussycat.app/">Harmonies</a>
     </section>
+
+    <section class="app-card">
+      <h2 aria-label="SVG Tempering">SVG TEMPER<span class="tri" aria-hidden="true"></span>ING</h2>
+      <p>Precision local rasterisation of SVG files. Crisp PNG, lean WebP, and animated APNG and GIF — tempered privately on-device.</p>
+      <a class="launch-btn" href="https://temper.fussycat.app/">Forge Ahead</a>
+    </section>
   </main>
 
   <footer>
@@ -246,7 +266,7 @@
        decoding="async"
        alt="Fussy Cat — teal risograph portrait in magenta aviator sunglasses with magenta code rain">
   fussycat.app · crafted by <a href="https://github.com/cknightshift" target="_blank" rel="noopener noreferrer nofollow">cknightshift</a>
-  <span class="ver">v10.61</span></footer>
+  <span class="ver">v10.62</span></footer>
 
 </div>
 
