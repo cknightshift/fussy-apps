@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fussycat.app ⇄ Fussy Apps</title>
-<meta name="description" content="Carefully crafted apps by a fussy cat. FX Convert — a fuss-free currency converter. DIGI TALLY — an unofficial digital tally sheet for the Harmonies board game. SVG Tempering — precise, private, on-device rasterisation of SVG files.">
+<meta name="description" content="Carefully crafted apps by a fussy cat. FX Convert for currency, DIGI TALLY for Harmonies scoring, and SVG Tempering for private on-device SVG rasterisation.">
 <meta name="theme-color" content="#0b0f12">
 <meta name="color-scheme" content="dark">
 <!-- CSP: this page runs no scripts, forms, or frames — the policy locks it to exactly the assets it uses -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://fussycat.app/">
 <meta property="og:title" content="fussycat.app ⇄ Fussy Apps">
-<meta property="og:description" content="Carefully crafted apps by a fussy cat. Featuring FX Convert, a digital tally sheet for Harmonies, and SVG Tempering.">
+<meta property="og:description" content="Carefully crafted apps by a fussy cat. FX Convert, a fuss-free currency converter; DIGI TALLY, an unofficial tally sheet for Harmonies; and SVG Tempering, private on-device SVG rasterisation.">
 <!-- Dedicated social-share card: the one hosted asset besides the
      on-page comic — fetched by link-scrapers building previews,
      never by the page itself -->
@@ -21,8 +21,12 @@
 <meta property="og:image:alt" content="Fussy Cat in magenta aviator sunglasses before a glowing moon with magenta code raining down from the night sky.">
 <meta property="og:url" content="https://fussycat.app/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="fussycat.app">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="fussycat.app ⇄ Fussy Apps">
+<meta name="twitter:description" content="Carefully crafted apps by a fussy cat. FX Convert, a fuss-free currency converter; DIGI TALLY, an unofficial tally sheet for Harmonies; and SVG Tempering, private on-device SVG rasterisation.">
 <meta name="twitter:image" content="https://fussycat.app/fussycat-comic-social.webp">
+<meta name="twitter:image:alt" content="Fussy Cat in magenta aviator sunglasses before a glowing moon with magenta code raining down from the night sky.">
 <link rel="icon" type="image/png" href="fussycat-icon.png">
 <link rel="apple-touch-icon" href="fussycat-icon.png">
 <!-- Warm the connection to the apps before the visitor taps a button -->
@@ -35,7 +39,7 @@
     --panel: #121a1f;   /* card panels */
     --edge: #1e2d34;    /* borders/edges */
     --teal: #3ee6c8;
-    --plum: #b04e90;
+    --teal-ink: #052e2a; /* text riding on the teal button */
     --rose-light: #c9659f;
     --ink: #eaf6f2;
     --mut: #7fa89e;
@@ -154,24 +158,23 @@
   .launch-btn {
     display: inline-block;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
+    font-weight: 700;
+    font-size: 16px;
     letter-spacing: .08em;
     margin-right: -.08em; /* optical centreing for the uppercase label */
     text-transform: uppercase;
-    color: #ffe9f6;
-    background: linear-gradient(180deg, var(--rose-light) 0%, var(--plum) 55%, #8a305f 100%);
-    border: 1px solid #5e1d47;
+    color: var(--teal-ink);
+    background: var(--teal);
     border-radius: 999px;
-    padding: 14px 34px;
-    box-shadow: inset 0 1px 0 rgba(232,196,106,.14), 0 8px 22px rgba(176,78,144,.25);
-    transition: transform .15s ease, filter .15s ease;
+    padding: 12px 26px;
+    transition: transform .06s ease, background-color .15s ease;
     /* native-app feel on touch: no gray tap ghost, no double-tap zoom pause */
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  .launch-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-  .launch-btn:active { transform: translateY(0); }
+  /* Same lift as the temper page's pick button, scaled to this page's teal */
+  .launch-btn:hover { background: #5bf2d8; }
+  .launch-btn:active { transform: translateY(1px); }
   footer {
     margin-top: 30px;
     padding: 40px 18px 6px;
@@ -207,12 +210,15 @@
   a:focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 4px;
-    border-radius: 4px;
   }
+  /* The pill keeps its own radius; the ring switches to ink so it reads
+     against the teal fill it sits beside */
+  .launch-btn:focus-visible { outline-color: var(--ink); }
+  footer a:focus-visible { border-radius: 4px; }
   /* Respect the operating-system "reduce motion" preference */
   @media (prefers-reduced-motion: reduce) {
     .launch-btn, footer a { transition: none; }
-    .launch-btn:hover { transform: none; }
+    .launch-btn:hover, .launch-btn:active { transform: none; }
   }
 </style>
 </head>
@@ -229,21 +235,21 @@
     </h1>
   </header>
 
-  <!-- The comic: resolution tiering via srcset — low-DPR displays fetch
-       the compact small WEBP, high-DPR displays (most phones, retina
-       screens) fetch the full WEBP. The default src is the PNG so even
-       an ancient srcset-less, WEBP-less browser renders it -->
-  <img class="comic" src="fussycat-comic.png"
-       srcset="fussycat-comic-small.webp 624w, fussycat-comic.webp 1248w"
-       sizes="(min-width: 660px) 620px, 94vw"
-       width="624" height="416"
-       decoding="async" fetchpriority="high"
-       alt="Fussy Cat meticulously crafting FX Convert — the fussiest app by the fussiest cat. A working conversion: AUD 9 converts to NZD 11.01. Be a cool, clever kitty too — use FX Convert!">
-
-  <!-- Featured app cards -->
   <main>
+    <!-- The comic: resolution tiering via srcset — low-DPR displays
+         fetch the compact small WEBP, high-DPR displays (most phones,
+         retina screens) fetch the full WEBP. The default src is the PNG
+         so even an ancient srcset-less, WEBP-less browser renders it -->
+    <img class="comic" src="fussycat-comic.png"
+         srcset="fussycat-comic-small.webp 624w, fussycat-comic.webp 1248w"
+         sizes="(min-width: 660px) 620px, 94vw"
+         width="624" height="416"
+         decoding="async" fetchpriority="high"
+         alt="Fussy Cat meticulously crafting FX Convert — the fussiest app by the fussiest cat. A working conversion: AUD 9 converts to NZD 11.01. Be a cool, clever kitty too — use FX Convert!">
+
+    <!-- Featured app cards -->
     <section class="app-card">
-      <h2>FX<span class="tick">·</span>CONVERT</h2>
+      <h2 aria-label="FX Convert">FX<span class="tick" aria-hidden="true">·</span>CONVERT</h2>
       <p>A fussy and fuss-free currency converter. Four ready-made NZD pairs, plus one custom tile that lets you pick from 22 currencies… lucky!</p>
       <a class="launch-btn" href="https://convert.fussycat.app/">Open FX Convert</a>
     </section>
@@ -262,11 +268,12 @@
   </main>
 
   <footer>
-  <img class="foot-badge" src="fussycat-comic-badge.webp" width="341" height="341"
-       decoding="async"
-       alt="Fussy Cat — teal risograph portrait in magenta aviator sunglasses with magenta code rain">
-  fussycat.app · crafted by <a href="https://github.com/cknightshift" target="_blank" rel="noopener noreferrer nofollow">cknightshift</a>
-  <span class="ver">v10.62</span></footer>
+    <img class="foot-badge" src="fussycat-comic-badge.webp" width="341" height="341"
+         decoding="async"
+         alt="Fussy Cat — teal risograph portrait in magenta aviator sunglasses with magenta code rain">
+    fussycat.app · crafted by <a href="https://github.com/cknightshift" target="_blank" rel="noopener noreferrer nofollow">cknightshift</a>
+    <span class="ver">v10.64</span>
+  </footer>
 
 </div>
 
